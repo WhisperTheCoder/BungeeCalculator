@@ -8,6 +8,10 @@ display: none;
 
 
 }
+.settingButtons{
+position: relative;
+
+}
 
 p{
 font-family: 'Oswald';
@@ -27,20 +31,21 @@ background-color: #000000;
 
 
 <p id='MassLabel'>Mass of Jumper:</p><input id='MassInput' type="number" ></input>
-<p id='MassValueText'>Mass In Kgs:</p>
+<p class='invisible' id='MassValueText'>Mass In Kgs:</p>
 <p id='HeightLabel'>Height of Jumper:</p><input id='HeightInput' type="number"></input>
-<p id='HeightValueText' >Height in Ms:</p>
+<p class='invisible' id='HeightValueText' >Height in Ms:</p>
 <p id='UnstretchedBungeeLabel'>Length of Unstretched Bungee:</p><input id='UnstretchedBungeeInput' type="number"> </input>
-<p id='LengthValueText'>Length in Ms:</p>
+<p class='invisible' id='LengthValueText'>Length in Ms:</p>
 <p id='BungeeStrengthLabel'>Strength of Bungee:</p><input id='BungeeStrengthInput' type="number"> </input>
-<p id='StrengthValueText'>Strength in J/Ms:</p>
+<p class='invisible' id='StrengthValueText'>Strength in J/Ms:</p>
 <p id='NoGoLabel'>No-Go Zone:</p><input id='NoGoInput' type="number"> </input>
-<p id='NoGoValueText'>No-Go Zone in Ms:</p>
+<p class='invisible' id='NoGoValueText'>No-Go Zone in Ms:</p>
 <p id='BufferLabel'>Buffer:</p><input id='BufferInput' type="number"> </input>
-<p id='BufferValueText'>Buffer in Ms:</p>
+<p class='invisible' id='BufferValueText'>Buffer in Ms:</p>
 <p id='JumpHeightLabel'>Jump Height:</p><input id='JumpHeightInput' type="number"> </input>
-<p id='JumpHeightValueText'>Jump Height in Ms:</p>
+<p class='invisible' id='JumpHeightValueText'>Jump Height in Ms:</p>
 <p class='invisible' id='StretchedBungeeValueText'>Bungee when Stretched in Ms:</p>
+<p class='invisible' id='EndingHeightValueText'>Ending Height in Ms:</p>
 <p class='invisible' id='StringAddedValueText'>STRING ADDED in Ms:</p>
 <button type="submit" id='LockInButton' onclick="LockInInputs()" class='lock-in-button'>Lock In Values</button>
 <script>
@@ -58,46 +63,54 @@ var LengthValueText = document.getElementById('LengthValueText');
 var MassValueText = document.getElementById('MassValueText');
 var BufferValueText = document.getElementById('BufferValueText');
 var StrengthValueText = document.getElementById('StrengthValueText');
-var JumpHeightValueText = document.getElementById('JumpHeightValueText')
-var MassLabel = document.getElementById('MassLabel')
-var HeightLabel = document.getElementById('HeightLabel')
-var UnstretchedBungeeLabel = document.getElementById('UnstretchedBungeeLabel')
-var BungeeStrengthLabel = document.getElementById('BungeeStrengthLabel')
-var NoGoLabel = document.getElementById('NoGoLabel')
-var BufferLabel = document.getElementById('BufferLabel')
-var JumpHeightLabel = document.getElementById('JumpHeightLabel')
-var StretchedBungeeValueText = document.getElementById('StretchedBungeeValueText')
+var JumpHeightValueText = document.getElementById('JumpHeightValueText');
+var MassLabel = document.getElementById('MassLabel');
+var HeightLabel = document.getElementById('HeightLabel');
+var UnstretchedBungeeLabel = document.getElementById('UnstretchedBungeeLabel');
+var BungeeStrengthLabel = document.getElementById('BungeeStrengthLabel');
+var NoGoLabel = document.getElementById('NoGoLabel');
+var BufferLabel = document.getElementById('BufferLabel');
+var JumpHeightLabel = document.getElementById('JumpHeightLabel');
+var StretchedBungeeValueText = document.getElementById('StretchedBungeeValueText');
  function LockInInputs() {
- var MassValue = MassInput.value
- var HeightValue = HeightInput.value
- var LengthValue = LengthInput.value
- var StrengthValue = BungeeStrengthInput.value
- var NoGoValue = NoGoInput.value
- var BufferValue = BufferInput.value
- var JumpHeightValue = JumpHeightInput.value
- var TotalEnergy = MassValue * 9.8 * JumpHeightValue
- var EndingHeight = BufferValue + NoGoValue
- var EndingGravEnergy = MassValue * 9.8 * EndingHeight
- var EndingElasticEnergy = TotalEnergy - EndingGravEnergy
- var StretchedBungeeValue = Math.sqrt(EndingElasticEnergy / StrengthValue)
- var StringAddedValue = JumpHeightValue - LengthValue - StretchedBungeeValue - HeightValue - EndingHeight
- LockInButton.classList.add('invisible')
- MassInput.classList.add('invisible')
- HeightInput.classList.add('invisible')
- LengthInput.classList.add('invisible')
- BungeeStrengthInput.classList.add('invisible')
- BufferInput.classList.add('invisible')
- JumpHeightInput.classList.add('invisible')
- NoGoInput.classList.add('invisible')
- MassLabel.classList.add('invisible')
- HeightLabel.classList.add('invisible')
- UnstretchedBungeeLabel.classList.add('invisible')
- BungeeStrengthLabel.classList.add('invisible')
- NoGoLabel.classList.add('invisible')
- BufferLabel.classList.add('invisible')
- JumpHeightLabel.classList.add('invisible')
- StretchedBungeeValueText.classList.remove('invisible')
- StringAddedValueText.classList.remove('invisible')
+ var MassValue = Number(MassInput.value);
+ var HeightValue = Number(HeightInput.value);
+ var LengthValue = Number(LengthInput.value);
+ var StrengthValue = Number(BungeeStrengthInput.value);
+ var NoGoValue = Number(NoGoInput.value);
+ var BufferValue = Number(BufferInput.value);
+ var JumpHeightValue = Number(JumpHeightInput.value);
+ var TotalEnergy = Number(MassValue * 9.8 * JumpHeightValue);
+ var EndingHeight = Number(BufferValue + NoGoValue);
+ var EndingGravEnergy = Number(MassValue * 9.8 * EndingHeight);
+ var EndingElasticEnergy = Number(TotalEnergy - EndingGravEnergy);
+ var StretchedBungeeValue = Math.sqrt(EndingElasticEnergy / StrengthValue);
+ var StringAddedValue = Number(JumpHeightValue - LengthValue - StretchedBungeeValue - HeightValue - EndingHeight);
+ LockInButton.classList.add('invisible');
+ MassInput.classList.add('invisible');
+ HeightInput.classList.add('invisible');
+ LengthInput.classList.add('invisible');
+ BungeeStrengthInput.classList.add('invisible');
+ BufferInput.classList.add('invisible');
+ JumpHeightInput.classList.add('invisible');
+ NoGoInput.classList.add('invisible');
+ MassLabel.classList.add('invisible');
+ HeightLabel.classList.add('invisible');
+ UnstretchedBungeeLabel.classList.add('invisible');
+ BungeeStrengthLabel.classList.add('invisible');
+ NoGoLabel.classList.add('invisible');
+ BufferLabel.classList.add('invisible');
+ JumpHeightLabel.classList.add('invisible');
+ StretchedBungeeValueText.classList.remove('invisible');
+ StringAddedValueText.classList.remove('invisible');
+ EndingHeightValueText.classList.remove('invisible');
+ MassValueText.classList.remove('invisible');
+ HeightValueText.classList.remove('invisible');
+ LengthValueText.classList.remove('invisible');
+ StrengthValueText.classList.remove('invisible');
+ BufferValueText.classList.remove('invisible');
+ JumpHeightValueText.classList.remove('invisible');
+ NoGoValueText.classList.remove('invisible');
     MassValueText.textContent = `Mass in Kgs: ${MassValue}`;
     HeightValueText.textContent = `Height in Ms: ${HeightValue}`;
     LengthValueText.textContent = `Length in Ms: ${LengthValue}`;
@@ -105,8 +118,9 @@ var StretchedBungeeValueText = document.getElementById('StretchedBungeeValueText
     NoGoValueText.textContent = `No-Go Zone in Ms: ${NoGoValue}`;
     BufferValueText.textContent = `Buffer in Ms: ${BufferValue}`;
     JumpHeightValueText.textContent = `Jump Height in Ms: ${JumpHeightValue}`;
-    StretchedBungeeValueText.textContent = `Bungee When Stretched in Ms: ${StretchedBungeeValue}`;
-    StringAddedValueText.textContent = `STRING ADDED in Ms: ${StringAddedValue}`;
+    StretchedBungeeValueText.textContent = `Bungee When Stretched in Ms: ${(StretchedBungeeValue).toFixed(2)}`;
+    StringAddedValueText.textContent = `STRING ADDED in Ms: ${(StringAddedValue).toFixed(2)}`;
+    EndingHeightValueText.textContent = `Ending Height in Ms: ${(EndingHeight).toFixed(2)}`;
 	}
 
 </script>
