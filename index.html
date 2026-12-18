@@ -10,7 +10,8 @@ display: none;
 }
 .settingButtons{
 position: relative;
-
+left: 450px;
+bottom: 650px;
 }
 
 p{
@@ -47,7 +48,8 @@ background-color: #000000;
 <p class='invisible' id='StretchedBungeeValueText'>Bungee when Stretched in Ms:</p>
 <p class='invisible' id='EndingHeightValueText'>Ending Height in Ms:</p>
 <p class='invisible' id='StringAddedValueText'>STRING ADDED in Ms:</p>
-<button type="submit" id='LockInButton' onclick="LockInInputs()" class='lock-in-button'>Lock In Values</button>
+<button class='settingButtons' id='ModeButton'>Light Mode</button>
+<button id='LockInButton' onclick="LockInInputs()" class='lock-in-button'>Lock In Values</button>
 <script>
 var LockInButton = document.getElementById('LockInButton');
 var MassInput = document.getElementById('MassInput');
@@ -86,45 +88,42 @@ var StretchedBungeeValueText = document.getElementById('StretchedBungeeValueText
  var EndingElasticEnergy = Number(TotalEnergy - EndingGravEnergy);
  var StretchedBungeeValue = Math.sqrt(EndingElasticEnergy / StrengthValue);
  var StringAddedValue = Number(JumpHeightValue - LengthValue - StretchedBungeeValue - HeightValue - EndingHeight);
- LockInButton.classList.add('invisible');
- MassInput.classList.add('invisible');
- HeightInput.classList.add('invisible');
- LengthInput.classList.add('invisible');
- BungeeStrengthInput.classList.add('invisible');
- BufferInput.classList.add('invisible');
- JumpHeightInput.classList.add('invisible');
- NoGoInput.classList.add('invisible');
- MassLabel.classList.add('invisible');
- HeightLabel.classList.add('invisible');
- UnstretchedBungeeLabel.classList.add('invisible');
- BungeeStrengthLabel.classList.add('invisible');
- NoGoLabel.classList.add('invisible');
- BufferLabel.classList.add('invisible');
- JumpHeightLabel.classList.add('invisible');
- StretchedBungeeValueText.classList.remove('invisible');
- StringAddedValueText.classList.remove('invisible');
- EndingHeightValueText.classList.remove('invisible');
- MassValueText.classList.remove('invisible');
- HeightValueText.classList.remove('invisible');
- LengthValueText.classList.remove('invisible');
- StrengthValueText.classList.remove('invisible');
- BufferValueText.classList.remove('invisible');
- JumpHeightValueText.classList.remove('invisible');
- NoGoValueText.classList.remove('invisible');
-    MassValueText.textContent = `Mass in Kgs: ${MassValue}`;
-    HeightValueText.textContent = `Height in Ms: ${HeightValue}`;
-    LengthValueText.textContent = `Length in Ms: ${LengthValue}`;
-    StrengthValueText.textContent = `Strength in J/Ms: ${StrengthValue}`;
-    NoGoValueText.textContent = `No-Go Zone in Ms: ${NoGoValue}`;
-    BufferValueText.textContent = `Buffer in Ms: ${BufferValue}`;
-    JumpHeightValueText.textContent = `Jump Height in Ms: ${JumpHeightValue}`;
-    StretchedBungeeValueText.textContent = `Bungee When Stretched in Ms: ${(StretchedBungeeValue).toFixed(2)}`;
-    StringAddedValueText.textContent = `STRING ADDED in Ms: ${(StringAddedValue).toFixed(2)}`;
-    EndingHeightValueText.textContent = `Ending Height in Ms: ${(EndingHeight).toFixed(2)}`;
+ 	LockInButton.classList.add('invisible');
+ 	MassInput.classList.add('invisible');
+ 	HeightInput.classList.add('invisible');
+ 	LengthInput.classList.add('invisible');
+ 	BungeeStrengthInput.classList.add('invisible');
+ 	BufferInput.classList.add('invisible');
+ 	JumpHeightInput.classList.add('invisible');
+ 	NoGoInput.classList.add('invisible');
+ 	MassLabel.classList.add('invisible');
+ 	HeightLabel.classList.add('invisible');
+ 	UnstretchedBungeeLabel.classList.add('invisible');
+ 	BungeeStrengthLabel.classList.add('invisible');
+ 	NoGoLabel.classList.add('invisible');
+ 	BufferLabel.classList.add('invisible');
+ 	JumpHeightLabel.classList.add('invisible');
+ 	StretchedBungeeValueText.classList.remove('invisible');
+ 	StringAddedValueText.classList.remove('invisible');
+ 	EndingHeightValueText.classList.remove('invisible');
+ 	MassValueText.classList.remove('invisible');
+ 	HeightValueText.classList.remove('invisible');
+ 	LengthValueText.classList.remove('invisible');
+ 	StrengthValueText.classList.remove('invisible');
+ 	BufferValueText.classList.remove('invisible');
+ 	JumpHeightValueText.classList.remove('invisible');
+ 	NoGoValueText.classList.remove('invisible');
+    	MassValueText.textContent = `Mass in Kgs: ${MassValue}`;
+    	HeightValueText.textContent = `Height in Ms: ${HeightValue}`;
+    	LengthValueText.textContent = `Length in Ms: ${LengthValue}`;
+    	StrengthValueText.textContent = `Strength in J/Ms: ${StrengthValue}`;
+    	NoGoValueText.textContent = `No-Go Zone in Ms: ${NoGoValue}`;
+    	BufferValueText.textContent = `Buffer in Ms: ${BufferValue}`;
+    	JumpHeightValueText.textContent = `Jump Height in Ms: ${JumpHeightValue}`;
+    	StretchedBungeeValueText.textContent = `Bungee When Stretched in Ms: ${(StretchedBungeeValue).toFixed(2)}`;
+    	StringAddedValueText.textContent = `STRING ADDED in Ms: ${(StringAddedValue).toFixed(2)}`;
+    	EndingHeightValueText.textContent = `Ending Height in Ms: ${(EndingHeight).toFixed(2)}`;
 	}
-
 </script>
 </body>
 </html>
-
-
